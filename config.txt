@@ -1,0 +1,34 @@
+
+# dla telefonu:
+
+# kod startu dla telefonu - "CYFRY:", potem przerwa i nax. 10 cyfr pisanych razem, na koncu opcjonalny opis pisany razem (np. z podkreślinikami '_')
+CYFRY: 3165 	opis1
+# kod opisu dla klawiszy 1..10 - najpierw "TEL:", przerwa, numer guzika, przerwa i sciezka do pliku dzwiekowego
+TEL: 1 /PROGRAM/DANE/tel1.ogg
+TEL: 2 /PROGRAM/DANE/tel2.ogg
+TEL: 3 /PROGRAM/DANE/tel3.ogg
+TEL: 4 /PROGRAM/DANE/tel4.ogg
+TEL: 5 /PROGRAM/DANE/tel5.ogg
+TEL: 6 /PROGRAM/DANE/tel6.ogg
+TEL: 7 /PROGRAM/DANE/tel7.ogg
+TEL: 8 /PROGRAM/DANE/tel8.ogg
+TEL: 9 /PROGRAM/DANE/tel9.ogg
+TEL: 10 /PROGRAM/DANE/tel10.ogg
+
+CYFRY: 1212		opis2
+TEL: 1 /PROGRAM/DANE/tel1.ogg
+TEL: 2 /PROGRAM/DANE/tel2.ogg
+TEL: 3 /PROGRAM/DANE/tel3.ogg
+TEL: 4 /PROGRAM/DANE/tel4.ogg
+TEL: 5 /PROGRAM/DANE/tel5.ogg
+TEL: 6 /PROGRAM/DANE/tel6.ogg
+TEL: 7 /PROGRAM/DANE/tel7.ogg
+TEL: 8 /PROGRAM/DANE/tel8.ogg
+TEL: 9 /PROGRAM/DANE/tel9.ogg
+TEL: 10 /PROGRAM/DANE/tel10.ogg
+
+#dla kodu morse'a:
+
+KOD: PA PARIS
+KOD: ABC ALFABET
+KOD: SOS 123 IDZIE POMOC
