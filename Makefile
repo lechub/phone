@@ -1,7 +1,7 @@
 CXXFLAGS =	-std=c++20 -O2 -g -Wall -fmessage-length=0
 
 OUT_DIR =	out
-OBJS =		$(addprefix $(OUT_DIR)/, phone.o config.o Dial.o main.o mygpio.o SplitPrg.o)
+OBJS =		$(addprefix $(OUT_DIR)/, phone.o config.o Dial.o main.o mygpio.o SplitPrg.o Scenario.o)
 
 LIBS = -lgpiodcxx -lgpiod
 
