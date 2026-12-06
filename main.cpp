@@ -21,7 +21,6 @@ using namespace std;
 
 int main() {
 	LOG("main()");
-	//      readConfigFile();
 	readConfig();
 	LOG(printScenarios());
 	LOG("config file OK");
@@ -32,19 +31,10 @@ int main() {
 	LOG("piny gpio ustawione");
 
 
-	bool isReader = split();        // tutaj robimy fork()
-
-	if (isReader)
-		phoneLoop();
-	else
-		dialLoop();
+	runCoroutines(phoneLoop(), dialLoop());
 
 	shutdownGpio();
-	cleanup();
 	exit(EXIT_SUCCESS);
 }
-//cout << "!!!Hello World!!!" << endl; // prints !!!Hello World!!!
-
-
 
 

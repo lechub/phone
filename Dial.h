@@ -11,7 +11,7 @@
 #include "SplitPrg.h"
 
 
-void dialLoop();
+CoroutineTask dialLoop();
 
 
 #endif /* DIAL_H_ */

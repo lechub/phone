@@ -18,7 +18,7 @@ typedef enum{
 
 //typedef vector<PinReading> ButtChanges;
 
-void phoneLoop();
+CoroutineTask phoneLoop();
 
 
 #endif /* PHONE_H_ */

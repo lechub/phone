@@ -5,7 +5,6 @@
  *      Author: lechu
  */
 
-#include <thread>
 #include <chrono>
 #include <string>
 
@@ -105,14 +104,14 @@ bool playingAllowed = false;
 
 unsigned char byteBuffer;
 
-void phoneLoop(){
+CoroutineTask phoneLoop(){
 	LOG("phoneLoop() start");
 	toStateOff();
 	LOG("state: OFF");
 	while(true){
-		std::this_thread::sleep_for(TIME_SLICE_FOR_MAIN_MS);
+		co_await sleepFor(TIME_SLICE_FOR_MAIN_MS);
 		//usleep(300*1000);
-		while (pipeRead(&byteBuffer, 1) > 0){
+		while (readDigits(&byteBuffer, 1) > 0){
 			LOG("wykrecony: " + (wchar_t)byteBuffer);// LOG(byteBuffer);
 			dodajNumer((char)byteBuffer);
 			LOG(getNumbers());

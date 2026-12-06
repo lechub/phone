@@ -16,7 +16,7 @@
 #include <string>
 
 
-constexpr char const * configFile = u8"config.txt";
+constexpr char const * configFile = "config.txt";
 constexpr int MAX_CONFIG_LINE_LENGTH = 100;
 
 constexpr int buttonsCount = 10;

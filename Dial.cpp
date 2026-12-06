@@ -7,12 +7,10 @@
 
 
 //#include <sys/time.h>
-#include <unistd.h>
 #include <time.h>
 #include <chrono>
 #include <ctime>
 #include <iostream>
-#include <thread>
 #include <string>
 
 
@@ -26,9 +24,8 @@
 const std::chrono::milliseconds TIME_SLICE_FOR_DIAL_MS {7};// 300ms;
 const std::chrono::milliseconds TarczaDelayMaxMs {100};
 
-void dialLoop(){
+CoroutineTask dialLoop(){
 	LOG("dialLoop() start");
-	bool terminateThread = false;
 
 	using Clock = std::chrono::high_resolution_clock;
 	using TimePoint = std::chrono::time_point<Clock>;
@@ -40,8 +37,8 @@ void dialLoop(){
 	bool imp2 = !getImpulsState();
 	bool imp1 = imp2;
 	bool lastImpulsState = !getImpulsState();
-	while(!terminateThread){
-		std::this_thread::sleep_for(TIME_SLICE_FOR_DIAL_MS);
+	while(true){
+		co_await sleepFor(TIME_SLICE_FOR_DIAL_MS);
 //		usleep(sleepTimeUs);
 		timeNow = std::chrono::system_clock::now();
 		// odrzucenie zaklocen 1 impulsowych
@@ -61,7 +58,7 @@ void dialLoop(){
 //					LOG(tm.count());
 //					cout << std::to_string(tm) << endl << std::flush;
 					//LOG("dial: " + std::to_string(impulsy1)); //LOG(impulsy1);
-					pipeWrite(&impulsy1,1);
+					writeDigits(&impulsy1,1);
 					impulsy1 = 0;
 				}
 				continue;       // z powrotem jesli timeout tarczy uplynat
