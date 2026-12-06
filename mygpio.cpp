@@ -8,14 +8,14 @@
 #include <gpiod.hpp>
 #include <memory>
 #include <exception>
+#include <vector>
 
 #include "mygpio.h"
 
 namespace {
 	std::unique_ptr<gpiod::chip> gpioChip;
-	gpiod::line lines[buttonsCount + 6];
-	int linePins[buttonsCount + 6];
-	unsigned int lineCount = 0;
+	std::vector<gpiod::line> lines;
+	std::vector<int> linePins;
 
 	bool requestLine(int pin, bool output){
 		try {
@@ -29,9 +29,8 @@ namespace {
 					? gpiod::line_request::FLAG_BIAS_DISABLE
 					: gpiod::line_request::FLAG_BIAS_PULL_UP;
 			lined.request(request, 0);
-			lines[lineCount] = lined;
-			linePins[lineCount] = pin;
-			++lineCount;
+			lines.push_back(lined);
+			linePins.push_back(pin);
 			return true;
 		} catch (const std::exception& error) {
 			LOG("Failed to configure GPIO " << pin << ": " << error.what());
@@ -40,15 +39,18 @@ namespace {
 	}
 
 	void releaseLines(){
-		for (unsigned int i = 0; i < lineCount; ++i){
-			lines[i].release();
+		for (gpiod::line& line : lines){
+			line.release();
 		}
-		lineCount = 0;
-		gpioChip.reset();
+		lines.clear();
+		linePins.clear();
+		if (gpioChip){
+			gpioChip.reset();
+		}
 	}
 
 	bool readGpio(int pin){
-		for (unsigned int i = 0; i < lineCount; ++i){
+		for (unsigned int i = 0; i < lines.size(); ++i){
 			if (linePins[i] == pin){
 				try {
 					return lines[i].get_value() == 1;
@@ -63,7 +65,7 @@ namespace {
 	}
 
 	void writeGpio(int pin, bool value){
-		for (unsigned int i = 0; i < lineCount; ++i){
+		for (unsigned int i = 0; i < lines.size(); ++i){
 			if (linePins[i] == pin){
 				try {
 					lines[i].set_value(value ? 1 : 0);
@@ -84,7 +86,8 @@ bool setupAllGpio(){
 		LOG("Failed to open GPIO chip: " << error.what());
 		return false;
 	}
-	lineCount = 0;
+	lines.clear();
+	linePins.clear();
 	for (unsigned int i = 0; i< buttonsCount; i++){
 		if (!requestLine(pinsButtGpioNr[i], false)){
 			releaseLines();
