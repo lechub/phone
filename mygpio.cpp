@@ -12,69 +12,69 @@
 #include "mygpio.h"
 
 namespace {
-std::unique_ptr<gpiod::chip> gpioChip;
-gpiod::line lines[buttonsCount + 6];
-int linePins[buttonsCount + 6];
-unsigned int lineCount = 0;
+	std::unique_ptr<gpiod::chip> gpioChip;
+	gpiod::line lines[buttonsCount + 6];
+	int linePins[buttonsCount + 6];
+	unsigned int lineCount = 0;
 
-bool requestLine(int pin, bool output){
-	try {
-		gpiod::line line = gpioChip->get_line(pin);
-		gpiod::line_request request;
-		request.consumer = "phone";
-		request.request_type = output
-				? gpiod::line_request::DIRECTION_OUTPUT
-				: gpiod::line_request::DIRECTION_INPUT;
-		request.flags = output
-				? gpiod::line_request::FLAG_BIAS_DISABLE
-				: gpiod::line_request::FLAG_BIAS_PULL_UP;
-		line.request(request, 0);
-		lines[lineCount] = line;
-		linePins[lineCount] = pin;
-		++lineCount;
-		return true;
-	} catch (const std::exception& error) {
-		LOG("Failed to configure GPIO " << pin << ": " << error.what());
+	bool requestLine(int pin, bool output){
+		try {
+			gpiod::line lined = gpioChip->get_line(pin);
+			gpiod::line_request request;
+			request.consumer = "phone";
+			request.request_type = output
+					? gpiod::line_request::DIRECTION_OUTPUT
+					: gpiod::line_request::DIRECTION_INPUT;
+			request.flags = output
+					? gpiod::line_request::FLAG_BIAS_DISABLE
+					: gpiod::line_request::FLAG_BIAS_PULL_UP;
+			lined.request(request, 0);
+			lines[lineCount] = lined;
+			linePins[lineCount] = pin;
+			++lineCount;
+			return true;
+		} catch (const std::exception& error) {
+			LOG("Failed to configure GPIO " << pin << ": " << error.what());
+			return false;
+		}
+	}
+
+	void releaseLines(){
+		for (unsigned int i = 0; i < lineCount; ++i){
+			lines[i].release();
+		}
+		lineCount = 0;
+		gpioChip.reset();
+	}
+
+	bool readGpio(int pin){
+		for (unsigned int i = 0; i < lineCount; ++i){
+			if (linePins[i] == pin){
+				try {
+					return lines[i].get_value() == 1;
+				} catch (const std::exception& error) {
+					LOG("Failed to read GPIO " << pin << ": " << error.what());
+					return false;
+				}
+			}
+		}
+		LOG("GPIO " << pin << " has not been configured");
 		return false;
 	}
-}
 
-void releaseLines(){
-	for (unsigned int i = 0; i < lineCount; ++i){
-		lines[i].release();
-	}
-	lineCount = 0;
-	gpioChip.reset();
-}
-
-bool readGpio(int pin){
-	for (unsigned int i = 0; i < lineCount; ++i){
-		if (linePins[i] == pin){
-			try {
-				return lines[i].get_value() == 1;
-			} catch (const std::exception& error) {
-				LOG("Failed to read GPIO " << pin << ": " << error.what());
-				return false;
+	void writeGpio(int pin, bool value){
+		for (unsigned int i = 0; i < lineCount; ++i){
+			if (linePins[i] == pin){
+				try {
+					lines[i].set_value(value ? 1 : 0);
+				} catch (const std::exception& error) {
+					LOG("Failed to write GPIO " << pin << ": " << error.what());
+				}
+				return;
 			}
 		}
+		LOG("GPIO " << pin << " has not been configured");
 	}
-	LOG("GPIO " << pin << " has not been configured");
-	return false;
-}
-
-void writeGpio(int pin, bool value){
-	for (unsigned int i = 0; i < lineCount; ++i){
-		if (linePins[i] == pin){
-			try {
-				lines[i].set_value(value ? 1 : 0);
-			} catch (const std::exception& error) {
-				LOG("Failed to write GPIO " << pin << ": " << error.what());
-			}
-			return;
-		}
-	}
-	LOG("GPIO " << pin << " has not been configured");
-}
 }
 
 bool setupAllGpio(){
