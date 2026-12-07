@@ -59,8 +59,21 @@ void readConfig(){
                         ll >> nr;
                         ll >> soundFile;
                         actualScenario->setSoundFile(soundFile, (unsigned char)nr);
+                }else if (a1 == "PLAY:" || a1 == "STOP:"){
+                        std::string command;
+                        std::getline(ll, command);
+                        const auto commandStart = command.find_first_not_of(" \t");
+                        if (commandStart == std::string::npos) continue;
+                        command.erase(0, commandStart);
+                        if (!command.empty() && command.back() == '\r') command.pop_back();
+                        if (a1 == "PLAY:"){
+                                PLAY_CMD = command;
+                        }else{
+                                STOP_CMD = command;
+                        }
                 }
         }
+        
         plikCfg.close();
 }
 

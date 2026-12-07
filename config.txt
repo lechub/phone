@@ -32,3 +32,7 @@ TEL: 10 /PROGRAM/DANE/tel10.ogg
 KOD: PA PARIS
 KOD: ABC ALFABET
 KOD: SOS 123 IDZIE POMOC
+
+PLAY: nohup mpv 
+STOP: pkill mpv
+
