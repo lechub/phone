@@ -67,7 +67,7 @@ void readConfig(){
                         command.erase(0, commandStart);
                         if (!command.empty() && command.back() == '\r') command.pop_back();
                         if (a1 == "PLAY:"){
-                                PLAY_CMD = command;
+                                PLAY_CMD = command + " ";
                         }else{
                                 STOP_CMD = command;
                         }
