@@ -103,7 +103,7 @@ void Scenario::stopPlaying() const{
 	LOG("cmd: stop");
 }
 
- MpvClient mpv("/tmp/mpvsocket");
+//  MpvClient mpv("/tmp/mpvsocket");
 
 std::string Scenario::print()const {
 	std::string cyf =  getCyfryStr();
