@@ -14,6 +14,7 @@
 #include "mylog.h"
 #include <vector>
 #include <string>
+#include "MpvClient.hpp"
 
 
 constexpr char const * configFile = "config.txt";
@@ -34,6 +35,7 @@ constexpr int pinLed2 = 5;
 
 extern std::string PLAY_CMD;    
 extern std::string STOP_CMD;    // = "pkill omxplayer";
+extern MpvClient mpv;
 
 constexpr int MAX_ILOSC_CYFR = 10;
 

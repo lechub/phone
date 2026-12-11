@@ -6,6 +6,10 @@
  */
 
 #include "Scenario.h"
+#include "MpvClient.hpp"
+#include "config.h"
+#include "mylog.h"
+#include "config.h"
 
 //void Scenario::initCyfry(){
 //  //cyfry = new vector<char>();
@@ -71,22 +75,35 @@ void Scenario::wzorToCyfry(const string & wzor){
 	}
 }
 
+// void Scenario::startPlaying(unsigned char nr) {
+// 	std::string cmd = (PLAY_CMD + getSoundFile(nr) + " >/dev/null 2>/dev/null &");
+// 	stopPlaying();
+// 	LOG("system cmd: " + cmd);
+// 	system(cmd.c_str());
+// }
+
 void Scenario::startPlaying(unsigned char nr) {
-	std::string cmd = (PLAY_CMD + getSoundFile(nr) + " >/dev/null 2>/dev/null &");
 	stopPlaying();
-	LOG("system cmd: " + cmd);
-	system(cmd.c_str());
+	mpv.play(getSoundFile(nr));
+	std::string txt = "cmd: " + std::string("play > ") + getSoundFile(nr);
+	LOG( txt);
 }
 
+// void Scenario::stopPlaying() const{
+// 	std::string cmd = STOP_CMD ;
+// 	LOG("system cmd: " + cmd);
+// 	system((STOP_CMD).c_str());
+// 	//	std::string cmd = STOP_CMD + " &";
+// 	//	LOG("system cmd: " + cmd);
+// 	//	system((STOP_CMD + " &").c_str());
+// }
 
 void Scenario::stopPlaying() const{
-	std::string cmd = STOP_CMD ;
-	LOG("system cmd: " + cmd);
-	system((STOP_CMD).c_str());
-	//	std::string cmd = STOP_CMD + " &";
-	//	LOG("system cmd: " + cmd);
-	//	system((STOP_CMD + " &").c_str());
+	mpv.stop();
+	LOG("cmd: stop");
 }
+
+ MpvClient mpv("/tmp/mpvsocket");
 
 std::string Scenario::print()const {
 	std::string cyf =  getCyfryStr();

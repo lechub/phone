@@ -19,6 +19,8 @@ using namespace std;
 std::string PLAY_CMD = "nohup omxplayer ";
 std::string STOP_CMD = "pkill omxplayer";
 
+MpvClient mpv("/tmp/mpvsocket");
+
 FILE * cfgFileHandle;
 
 vector<Scenario *> scenarios;
