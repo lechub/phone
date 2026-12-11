@@ -1,9 +1,14 @@
+
+#ifndef MPVCLIENT_HPP
+#define MPVCLIENT_HPP
+
 #include <iostream>
 #include <string>
 #include <cstring>
 #include <unistd.h>
 #include <sys/socket.h>
 #include <sys/un.h>
+
 
 class MpvClient {
 private:
@@ -68,3 +73,5 @@ public:
 
 //     return 0;
 // }
+
+#endif // MPVCLIENT_HPP
