@@ -83,7 +83,6 @@ void Scenario::wzorToCyfry(const string & wzor){
 // }
 
 void Scenario::startPlaying(unsigned char nr) {
-	stopPlaying();
 	mpv.play(getSoundFile(nr));
 	std::string txt = "cmd: " + std::string("play > ") + getSoundFile(nr);
 	LOG( txt);
