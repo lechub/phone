@@ -15,12 +15,12 @@
 #include <cstdint>
 
 static constexpr uint32_t PROG_VERSION = 2;
-static constexpr uint32_t PROG_SUB_VERSION = 003;
+static constexpr uint32_t PROG_SUB_VERSION = 04;
 
 using namespace std;
 
-std::string PLAY_CMD = "nohup omxplayer ";
-std::string STOP_CMD = "pkill omxplayer";
+std::string PLAY_CMD = "nohup mpv ";
+std::string STOP_CMD = "pkill mpv";
 
 MpvClient mpv;
 
@@ -30,7 +30,8 @@ vector<Scenario *> scenarios;
 
 
 void readConfig(){
-        LOG("Phone app version " + std::to_string(PROG_VERSION) + "." + std::to_string(PROG_SUB_VERSION));
+        std::string version = std::format("{}.{:02d}", PROG_VERSION, PROG_SUB_VERSION);
+        LOG("Phone app version " + version);
         LOG("readConfig");
         std::ifstream plikCfg("config.txt");
         if(!plikCfg){
