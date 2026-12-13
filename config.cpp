@@ -13,6 +13,7 @@
 #include <fstream>
 #include "Scenario.h"
 
+static constexpr float PROG_VERSION = 2.3;
 
 using namespace std;
 
@@ -27,6 +28,7 @@ vector<Scenario *> scenarios;
 
 
 void readConfig(){
+        LOG("Phone app version " + std::to_string(PROG_VERSION));
         LOG("readConfig");
         std::ifstream plikCfg("config.txt");
         if(!plikCfg){
