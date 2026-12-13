@@ -12,15 +12,17 @@
 #include <string>
 #include <fstream>
 #include "Scenario.h"
+#include <cstdint>
 
-static constexpr float PROG_VERSION = 2.3;
+static constexpr uint32_t PROG_VERSION = 2;
+static constexpr uint32_t PROG_SUB_VERSION = 003;
 
 using namespace std;
 
 std::string PLAY_CMD = "nohup omxplayer ";
 std::string STOP_CMD = "pkill omxplayer";
 
-MpvClient mpv("/tmp/mpvsocket");
+MpvClient mpv;
 
 FILE * cfgFileHandle;
 
@@ -28,7 +30,7 @@ vector<Scenario *> scenarios;
 
 
 void readConfig(){
-        LOG("Phone app version " + std::to_string(PROG_VERSION));
+        LOG("Phone app version " + std::to_string(PROG_VERSION) + "." + std::to_string(PROG_SUB_VERSION));
         LOG("readConfig");
         std::ifstream plikCfg("config.txt");
         if(!plikCfg){
