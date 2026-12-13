@@ -30,8 +30,10 @@ vector<Scenario *> scenarios;
 
 
 void readConfig(){
-        std::string version = std::format("{}.{:02d}", PROG_VERSION, PROG_SUB_VERSION);
-        LOG("Phone app version " + version);
+        char version[100];
+        std::sprintf(version, "%u.%02u", static_cast<unsigned int>(PROG_VERSION),
+                     static_cast<unsigned int>(PROG_SUB_VERSION));
+        LOG(std::string("Phone app version ") + version);
         LOG("readConfig");
         std::ifstream plikCfg("config.txt");
         if(!plikCfg){
