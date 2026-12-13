@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <string>
+#include <clocale>
 
 #include <mpv/client.h>
 
@@ -12,6 +13,11 @@ private:
 
     bool ensureInitialized() {
         if (handle) return true;
+
+        if (!std::setlocale(LC_NUMERIC, "C")) {
+            std::cerr << "Nie można ustawić LC_NUMERIC na C przed inicjalizacją libmpv\n";
+            return false;
+        }
 
         handle = mpv_create();
         if (!handle) {
